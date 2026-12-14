@@ -142,7 +142,7 @@ A theme library runs on every screen, so keep it cheap, especially for Android 8
   2. `AppTheme(Dynamic)` on API < 31 resolves to the Blue scheme (test the resolver function, not the composable).
   3. Token ordering: contrast against `background` increases soft < mid < strong in both modes (Monochrome light is allowed to be much higher for `strong`).
   If a test fails, **report it, do not silently change the colors**.
-- GitHub Actions on push/PR: JDK 17, `./gradlew :theme:testDebugUnitTest :theme:lintDebug assembleDebug`. Upload the demo APK as an artifact.
+- GitHub Actions on push/PR: JDK 17, Android SDK platform 35 + build-tools 35.0.0, `gradle/actions/setup-gradle` with `gradle-version: '8.9'`. The repo has no Gradle wrapper, so call `gradle` (not `./gradlew`): `gradle :theme:testDebugUnitTest :theme:lintDebug assembleDebug`. Upload the demo APK as an artifact.
 - Later (optional): an emulator matrix (API 26, 30, 34) that takes screenshots of the demo app and uploads them as artifacts.
 
 ## 8. Demo App (`:demo`)
